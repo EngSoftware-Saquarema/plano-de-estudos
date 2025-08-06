@@ -209,3 +209,14 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
+
+// Essa função vai excluir a última linha da tabela
+function deleteTableRow() {
+    const tableBody = document.getElementById('horarios-table').getElementsByTagName('tbody')[0];
+    const rowCount = tableBody.rows.length;
+    
+    // Deleta a linha apenas se houver mais de 6 linhas (as 6 iniciais)
+    if (rowCount > 6) {
+        tableBody.deleteRow(rowCount - 1);
+    }
+}
