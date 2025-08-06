@@ -23,7 +23,10 @@
         </div>
         <div class="aluno-info">
             <label for="curso">Curso:</label>
-            <input type="text" class="curso" nome="curso" required list="curso-suggestions">
+            <select name="curso" class="curso" required>
+                <option value="" selected>Selecione o Curso</option>
+                <option value="Engenharia de Software">Engenharia de Software</option>
+            </select>
             <label for="matriz">Matriz:</label>
             <select name="matriz" class="matriz">
                 <option value="" selected>Selecione a Matriz</option>
