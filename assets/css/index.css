@@ -176,3 +176,30 @@ textarea {
     margin: 0.5rem 0;
     width: 100% !important;
 }
+
+.table-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.add-row-btn, .delete-row-btn {
+    padding: 10px 20px;
+    font-size: 1em;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
+}
+
+.delete-row-btn {
+    background-color: #f44336;
+}
+
+.delete-row-btn:hover {
+    background-color: #d32f2f;
+}

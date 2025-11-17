@@ -62,7 +62,7 @@ const materiasFill = (childEl) => {
         materiaCell.innerHTML = ''
     }
     var materiaSelect = document.createElement('select')
-    materiaSelect.innerHTML = "<option value='' selected disabled></option>"
+    materiaSelect.innerHTML = "<option value='' selected disabled></option> <option value='Livre'>Livre</option>"
     materias.forEach((materia) => {
         if (materia[0] == childEl.value) {
             const option = new Option(materia[1], materia[1])
@@ -121,10 +121,10 @@ function addTableRow() {
             <option value="Remoto">Remoto</option>
             <option value="Presencial">Presencial</option>
             <option value="EAD (Digital)">EAD Digital</option> 
+            <option value="Livre">Livre</option>
         </select>
     `;
 
-    //
     
     // Célula Professor
     const cell5 = newRow.insertCell(4);
@@ -209,3 +209,14 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
+
+// Essa função vai excluir a última linha da tabela
+function deleteTableRow() {
+    const tableBody = document.getElementById('horarios-table').getElementsByTagName('tbody')[0];
+    const rowCount = tableBody.rows.length;
+    
+    // Deleta a linha apenas se houver mais de 6 linhas (as 6 iniciais)
+    if (rowCount > 6) {
+        tableBody.deleteRow(rowCount - 1);
+    }
+}

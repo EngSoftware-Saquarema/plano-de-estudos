@@ -23,7 +23,10 @@
         </div>
         <div class="aluno-info">
             <label for="curso">Curso:</label>
-            <input type="text" class="curso" nome="curso" required list="curso-suggestions">
+            <select name="curso" class="curso" required>
+                <option value="" selected>Selecione o Curso</option>
+                <option value="Engenharia de Software">Engenharia de Software</option>
+            </select>
             <label for="matriz">Matriz:</label>
             <select name="matriz" class="matriz">
                 <option value="" selected>Selecione a Matriz</option>
@@ -34,9 +37,19 @@
             <label for="semestre">Semestre:</label>
             <input name="semestre" class="semestre" required>
             <label for="periodo">Período:</label>
+            <select name="periodo" class="periodoSelect" onchange="materiasFill(this )">
+                <option value="">Selecione o Período</option>
+                <option value="Primeiro">1° Período</option>
+                <option value="Segundo">2° Período</option>
+                <option value="Terceiro">3° Período</option>
+                <option value="Quarto">4° Período</option>
+                <option value="Quinto">5° Período</option>
+                <option value="Sexto">6° Período</option>
+                <option value="Sétimo">7° Período</option>
+                <option value="Oitavo">8° Período</option>
+            </select>
             <input type="number" name="periodo" class="periodo" required>
         </div>
-        <!-- Início do Formulário -->
         <div class="horarios-title">Horários de Aula</div>
 
         <table id="horarios-table">
@@ -73,6 +86,7 @@
                             <option value="Remoto">Remoto</option>
                             <option value="Presencial">Presencial</option>
                             <option value="EAD (Digital)">EAD Digital</option>
+                            <option value="Livre">Livre</option>
                         </select>
                     </td>
                     <td class="professorCell" required>
@@ -114,6 +128,7 @@
                             <option value="Remoto">Remoto</option>
                             <option value="Presencial">Presencial</option>
                             <option value="EAD (Digital)">EAD Digital</option>
+                            <option value="Livre">Livre</option>
                         </select>
                     </td>
                     <td class="professorCell" required>
@@ -155,6 +170,7 @@
                             <option value="Remoto">Remoto</option>
                             <option value="Presencial">Presencial</option>
                             <option value="EAD (Digital)">EAD Digital</option>
+                            <option value="Livre">Livre</option>
                         </select>
                     </td>
                     <td class="professorCell" required>
@@ -196,6 +212,7 @@
                             <option value="Remoto">Remoto</option>
                             <option value="Presencial">Presencial</option>
                             <option value="EAD (Digital)">EAD Digital</option>
+                            <option value="Livre">Livre</option>
                         </select>
                     </td>
                     <td class="professorCell" required>
@@ -237,6 +254,7 @@
                             <option value="Remoto">Remoto</option>
                             <option value="Presencial">Presencial</option>
                             <option value="EAD (Digital)">EAD Digital</option>
+                            <option value="Livre">Livre</option>
                         </select>
                     </td>
                     <td class="professorCell" required>
@@ -278,6 +296,7 @@
                             <option value="Remoto">Remoto</option>
                             <option value="Presencial">Presencial</option>
                             <option value="EAD (Digital)">EAD Digital</option>
+                            <option value="Livre">Livre</option>
                         </select>
                     </td>
                     <td class="professorCell" required>
@@ -299,11 +318,11 @@
             </tbody>
         </table>
 
-        <!-- Botão para adicionar novas linhas -->
-        <button class="add-row-btn" onclick="addTableRow()">Adicionar Linha</button>
+        <div class="table-buttons">
+            <button class="add-row-btn" type="button" onclick="addTableRow()">Adicionar Linha</button>
+            <button class="delete-row-btn" type="button" onclick="deleteTableRow()">Excluir Linha</button>
+        </div>
 
-
-    <!-- Demais informações -->
     <div class="observacoes-section">
 
         <div class="proximo-semestre">
@@ -320,7 +339,6 @@
         <textarea name="observacoes" class="observacoes-textarea"></textarea>
     </div>
 
-    <!-- Seção de Data e Assinatura -->
     <div class="assinaturas-section">
         <table class="assinaturas-table">
             <tr>
@@ -340,10 +358,8 @@
     <button type="button" id="export-pdf-btn" class="export-pdf-btn" onclick="exportarParaPDF()">Exportar para PDF</button>
     </form>
 
-    <!--Importando axios para solucionar problema com CORS-->
     <script src="https://unpkg.com/axios@1.6.7/dist/axios.min.js"></script>
     
-    <!--Biblioteca para exportar para PDF-->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
     
